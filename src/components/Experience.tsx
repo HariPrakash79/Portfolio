@@ -7,11 +7,13 @@ const experiences = [
     company: "Community Dreams Foundation",
     role: "AI Engineer",
     period: "Mar 2026 – Present",
-    type: "Applied AI / RAG",
+    type: "Multi-Agent LLM Systems",
     highlights: [
-      "Designed the knowledge-base feature for Drema, DreamStream's multi-agent Gemini assistant: a new specialist agent backed by hybrid pgvector + full-text search, where permissions are enforced in SQL so people only ever see documents they're allowed to",
-      "Split the work so four engineers could build in parallel inside one large shared Firebase backend without stepping on each other: ingestion on one side, API and agent on the other",
-      "Built and still run the volunteer-facing RAG assistant (LangChain, FAISS, GPT-4o-mini) that answers policy and HR questions with a citation to the exact source file, and took its accuracy from 45% to 89% using an 82-question eval set I re-run after every re-index",
+      "Architected a native knowledge base for Drema, DreamStream's multi-agent Gemini assistant: a new TypeScript specialist agent, async Cloud Tasks ingestion, hybrid pgvector + full-text retrieval, and SQL-level document authorization",
+      "Designed service boundaries for a four-engineer build against a 15-requirement PRD and 9 acceptance criteria, separating the ingestion pipeline from the API/agent surfaces to avoid merge conflicts in a shared ~790-route Node.js Firebase Cloud Function",
+      "Designed, deployed, and own a production RAG service (LangChain, FAISS, GPT-4o-mini, Streamlit) serving CDF volunteers organization-wide, with every answer grounded in and cited to official policy and HR documents",
+      "Tuned retrieval across 5 configs against an 82-question automated eval suite, re-run after every re-index, that scores accuracy and grounding independently. Answer accuracy rose from 45% to 89.2%",
+      "Built zero-downtime live document uploads and index rebuilds behind a password-protected admin UI, with input validation, metadata filtering, and full OpenAI API error handling",
     ],
   },
   {
@@ -90,8 +92,8 @@ export function Experience() {
             Professional <span className="text-primary">Experience</span>
           </h2>
           <p className="text-muted-foreground">
-            A track record of driving impact across healthcare analytics, Bayesian
-            marketing modeling, and applied data products.
+            Shipping production AI systems, backend services, and models across
+            nonprofit tech, marketing, energy, and healthcare.
           </p>
         </div>
 

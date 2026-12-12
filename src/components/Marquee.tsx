@@ -1,16 +1,16 @@
 const keywords = [
-  "Data Science",
-  "Bayesian Modeling",
-  "Marketing Analytics",
-  "Healthcare Data",
-  "Machine Learning",
-  "Statistical Inference",
+  "AI Engineering",
+  "Multi-Agent Systems",
+  "RAG",
+  "TypeScript",
   "Python",
-  "SQL",
-  "Data Visualization",
-  "Causal Inference",
-  "A/B Testing",
-  "Predictive Modeling",
+  "Node.js",
+  "React",
+  "Kafka",
+  "AWS & GCP",
+  "PostgreSQL & pgvector",
+  "Bayesian Modeling",
+  "System Design",
 ];
 
 export function Marquee() {

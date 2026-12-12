@@ -1,77 +1,93 @@
-import { Code, Database, BarChart3, Brain, LineChart, Layers } from "lucide-react";
+import { Code, Database, BarChart3, Brain, Server, Cloud } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
 const expertiseCategories = [
   {
     icon: Code,
     title: "Programming",
-    skills: ["Python", "R", "SQL", "SAS", "PySpark"],
+    skills: [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "R",
+      "Data Structures & Algorithms",
+      "OOP",
+      "System Design",
+    ],
+  },
+  {
+    icon: Server,
+    title: "Frontend & Backend",
+    skills: [
+      "React",
+      "Node.js",
+      "REST APIs",
+      "FastAPI",
+      "HTML / CSS",
+      "Tailwind CSS",
+      "Vite",
+      "Streamlit",
+    ],
   },
   {
     icon: Brain,
-    title: "AI / Python Ecosystem",
+    title: "LLM & MLOps",
     skills: [
-      "Applied Machine Learning",
-      "scikit-learn",
-      "TensorFlow",
-      "Transfer Learning",
-      "MobileNetV2 / EfficientNetV2",
-      "Feature Engineering",
-      "Model Evaluation",
-      "Computer Vision (XRay Defect Detection)",
+      "RAG",
+      "Multi-Agent Systems",
+      "LangChain",
+      "Transformers",
+      "pgvector",
+      "FAISS",
+      "MLflow",
+      "DVC",
+      "Docker",
+      "GitHub Actions (CI/CD)",
+    ],
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & Data Platforms",
+    skills: [
+      "AWS (S3, EC2, ECR)",
+      "GCP (Cloud Tasks, Cloud SQL)",
+      "Firebase",
+      "PostgreSQL",
+      "NoSQL",
+      "Snowflake",
+      "Git",
+      "Linux",
     ],
   },
   {
     icon: Database,
-    title: "Data, AI & MLOps",
+    title: "Big Data & Streaming",
     skills: [
-      "Databricks",
-      "Apache Spark",
+      "Apache Spark (PySpark)",
       "Structured Streaming",
-      "Delta Lake",
-      "AWS",
-      "Amazon S3",
-      "AWS IAM",
       "Apache Kafka",
-      "Parquet",
-      "Amazon RDS",
-      "Amazon Bedrock",
-      "MLflow",
+      "Databricks",
+      "Delta Lake",
+      "Dask",
+      "dbt",
+      "Airflow",
     ],
   },
   {
     icon: BarChart3,
-    title: "Statistical Methods",
+    title: "ML & Statistical Modeling",
     skills: [
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "TensorFlow",
+      "PyMC",
+      "JAX",
       "Bayesian Inference",
       "Hierarchical Modeling",
-      "Causal Inference",
-      "Time Series Analysis",
-      "A/B Testing",
-    ],
-  },
-  {
-    icon: LineChart,
-    title: "Visualization",
-    skills: [
-      "Plotly",
-      "Streamlit",
-      "Tableau",
-      "Power BI",
-      "Data Storytelling",
-    ],
-  },
-  {
-    icon: Layers,
-    title: "Domain Expertise",
-    skills: [
-      "Marketing Mix Modeling",
-      "Healthcare & EHR Analytics",
-      "Urban Mobility & Network Analysis",
-      "Music Recommendation Systems",
-      "Manufacturing Quality Inspection",
-      "NLP & Text Analytics",
-      "Energy & IoT Analytics",
+      "Time Series & Anomaly Detection",
+      "Computer Vision",
     ],
   },
 ];
@@ -107,8 +123,8 @@ export function Expertise() {
             Core <span className="text-primary">Expertise</span>
           </h2>
           <p className="text-muted-foreground">
-            A comprehensive toolkit spanning AI, statistical modeling, data engineering,
-            and visualization—built through hands-on experience.
+            A toolkit spanning LLM systems, full-stack engineering, data platforms,
+            and statistical modeling, built through production work.
           </p>
         </div>
 
