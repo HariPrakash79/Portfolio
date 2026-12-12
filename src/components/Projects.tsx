@@ -1,4 +1,4 @@
-import { ExternalLink, Github, TrendingUp, Twitter, CarTaxiFront, Music, Bolt } from "lucide-react";
+import { ExternalLink, Github, TrendingUp, Twitter, CarTaxiFront, Music, Bolt, LineChart, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/hooks/useInView";
 import mmmReport from "@/assets/report_capstone.pdf";
@@ -7,7 +7,55 @@ import taxiReport from "@/assets/report_nsa.pdf";
 
 const projects = [
   {
-    id: 5,
+    id: 0,
+    title: "FleetGuard: Encrypted Predictive Maintenance (1st Place, Hackathon)",
+    domain: "Privacy-Preserving ML · Encrypted Compute",
+    icon: ShieldCheck,
+    description:
+      "Won 1st place at the Niobium × Redapt Encrypted Compute Hackathon (Dec 2026). An AI vendor predicts which warehouse robots will fail without ever seeing the fleet's data, using fully homomorphic encryption (CKKS) on Niobium's Fog FPGA.",
+    impact: [
+      "Scored 32,768 robots in ~3 s on real Fog runs, cutting per-robot cost from 3.1 s to 0.097 ms (~32,000×)",
+      "Encrypted results matched the plaintext model to ~1e-7, with every decision identical",
+      "Built the telemetry simulator and a depth-2 logistic risk model that stays shallow under encryption",
+    ],
+    technologies: ["Python", "scikit-learn", "OpenFHE (CKKS)", "C++", "Streamlit", "Niobium Fog"],
+    codeUrl: "https://github.com/alwin-eldhose/niobium-hackathon-app",
+    detailsUrl: "https://www.linkedin.com/posts/hariprakashkarthikeyan_fhe-privacytech-machinelearning-ugcPost-7537234753431801856-pJJv/",
+  },
+  {
+    id: 1,
+    title: "Real-Time Music Data Platform & LLM Assistant",
+    domain: "Event-Driven Systems & LLM Applications",
+    icon: Music,
+    description:
+      "A scalable event-driven platform on AWS that processes 500K+ user listening events (~10GB) through Kafka into PostgreSQL. A SQL-grounded LLM assistant on top serves personalized music recommendations.",
+    impact: [
+      "Idempotent Kafka consumers guarantee duplicate-free processing under retries and replays",
+      "Partitioned S3 prefixes decouple storage from compute for efficient queries",
+      "LangChain + pgvector assistant combines vector retrieval with relational queries at sub-2s end-to-end latency",
+    ],
+    technologies: ["Python", "AWS S3", "Kafka", "PostgreSQL", "pgvector", "LangChain", "OpenAI", "Docker"],
+    codeUrl: "https://github.com/HariPrakash79/spotify-realtime-music-assistant",
+    detailsUrl: "https://github.com/HariPrakash79/spotify-realtime-music-assistant",
+  },
+  {
+    id: 2,
+    title: "Real-Time Stock Market Data Pipeline",
+    domain: "Streaming Data Engineering",
+    icon: LineChart,
+    description:
+      "A containerized streaming ELT pipeline that moves live Finnhub API quotes through Kafka into Snowflake, with bronze/silver/gold dbt layers feeding a live Power BI dashboard.",
+    impact: [
+      "Kafka producers stream live market quotes from the Finnhub API",
+      "Airflow DAGs orchestrate loads into Snowflake on a 1-minute schedule",
+      "Medallion-style dbt models (bronze → silver → gold) power a live Power BI dashboard",
+    ],
+    technologies: ["Kafka", "Snowflake", "dbt", "Airflow", "Docker", "Power BI"],
+    codeUrl: "https://github.com/HariPrakash79/real_time_stocks",
+    detailsUrl: "https://github.com/HariPrakash79/real_time_stocks",
+  },
+  {
+    id: 3,
     title: "Hierarchical Bayesian Media Mix Modeling (MMM)",
     domain: "Marketing Analytics",
     icon: TrendingUp,
@@ -22,75 +70,54 @@ const projects = [
     codeUrl: "https://github.com/HariPrakash79",
     detailsUrl: mmmReport,
   },
-    {
-    id: 1,
-    title: "Real time Spotify Music Assistant using AWS and LLM",
-    domain: "Cloud Data Engineering & Recommender Systems",
-    icon: Music,
-    description:
-      "Built an AWS-based, cloud-first music data pipeline that ingests multi-source datasets directly into S3 (no local storage), normalizes to SQL-ready Parquet, streams events with Kafka, and enables real-time recommendation/chat workflows.",
-    impact: [
-      "Developed workflows to normalize large-scale listening logs and track metadata into SQL-ready Parquet datasets",
-      "Designed PostgreSQL serving schemas for tracks, events, and user features to support recommendation use cases",
-      "Implemented Kafka producers and topic contracts for low-latency event streaming and future LLM assistant capabilities",
-    ],
-    technologies: ["Python", "S3", "IAM", "Kafka", "SQL", "Parquet", "RDS", "Bedrock"],
-    codeUrl: "https://github.com/HariPrakash79/spotify-realtime-music-assistant.git",
-    detailsUrl: "https://github.com/HariPrakash79/spotify-realtime-music-assistant.git",
-  },
-  {
-  id: 3,
-  title: "Uber & NYC Taxi Network Analysis",
-  domain: "Urban Mobility & Network Science",
-  icon: CarTaxiFront,
-  description:
-    "Analyzed large-scale NYC taxi and ride-hailing data using network science to uncover mobility patterns, demand hubs, and structural inefficiencies in urban transportation.",
-  impact: [
-    "Modeled spatiotemporal ride data as transportation networks",
-    "Identified high-traffic hubs and congestion-prone regions",
-    "Extracted interpretable network metrics for urban mobility insights",
-  ],
-  technologies: ["Python", "Pandas", "NetworkX", "NumPy", "Geospatial Analysis"],
-  codeUrl: "https://github.com/HariPrakash79/Uber_Taxi_Network_Analysis",
-  detailsUrl: taxiReport,
-},
   {
     id: 4,
-    title: "Solder Joint Quality Prediction (XRay Baseline + MobileNet + Regression + Demo)",
-    domain: "Manufacturing AI & Computer Vision",
+    title: "Solder Joint Defect Detection",
+    domain: "Computer Vision & Manufacturing AI",
     icon: Bolt,
     description:
-      "Built an end-to-end ML pipeline to classify solder joint quality from XRay images using the HellaStudy-of-LEDs dataset by converting void-rate measurements into defect labels and training scalable image models for automated inspection.",
+      "Fine-tuned MobileNetV2 and EfficientNetV2 CNNs via transfer learning to classify solder joint defects from X-ray images, turning void-rate measurements into defect labels for automated inspection.",
     impact: [
-      "Developed baseline CNN, MobileNetV2 fine-tuning, and EfficientNetV2 regression workflows with panel-level splits to reduce leakage",
-      "Tuned label and decision thresholds to reach high defect recall (~0.95), reducing missed defects in quality screening",
-      "Delivered a Streamlit single-image inference demo with configurable thresholds and a clear path to FastAPI-based production serving",
+      "Panel-level train/val/test splits prevent data leakage between related images",
+      "A/B threshold testing on held-out panels reached ~0.95 defect recall",
+      "Streamlit single-image inference demo with configurable thresholds and a path to FastAPI serving",
     ],
-    technologies: ["Python", "TensorFlow", "MobileNetV2", "EfficientNetV2", "Pandas", "Streamlit"],
+    technologies: ["Python", "TensorFlow", "MobileNetV2", "EfficientNetV2", "Transfer Learning", "Streamlit"],
     codeUrl: "https://github.com/HariPrakash79/solder-joint-quality-prediction",
     detailsUrl: "https://github.com/HariPrakash79/solder-joint-quality-prediction",
   },
-
-
-{
-  id: 2,
-  title: "Streaming Twitter Sentiment Analysis",
-  domain: "Real-Time Data Processing",
-  icon: Twitter,
-  description:
-    "Built a Spark Structured Streaming pipeline in Databricks using the Medallion Architecture (Bronze–Silver–Gold) to process and analyze tweet sentiment data in real time.",
-  impact: [
-    "Designed an end-to-end streaming ETL pipeline using Delta Lake",
-    "Implemented stream monitoring, cleanup, and operational controls",
-    "Produced analytics-ready Gold tables for downstream consumption",
-  ],
-  technologies: ["Python", "PySpark", "Databricks", "Delta Lake"],
-  codeUrl: "https://github.com/HariPrakash79/Twitter_sentiment_analysis",
-  detailsUrl: twitterReport,
-},
-
-
-
+  {
+    id: 5,
+    title: "Streaming Twitter Sentiment Analysis",
+    domain: "Real-Time Data Processing",
+    icon: Twitter,
+    description:
+      "Built a Spark Structured Streaming pipeline in Databricks using the Medallion Architecture (Bronze–Silver–Gold) to process and analyze tweet sentiment data in real time.",
+    impact: [
+      "Designed an end-to-end streaming ETL pipeline using Delta Lake",
+      "Implemented stream monitoring, cleanup, and operational controls",
+      "Produced analytics-ready Gold tables for downstream consumption",
+    ],
+    technologies: ["Python", "PySpark", "Databricks", "Delta Lake"],
+    codeUrl: "https://github.com/HariPrakash79/Twitter_sentiment_analysis",
+    detailsUrl: twitterReport,
+  },
+  {
+    id: 6,
+    title: "Uber & NYC Taxi Network Analysis",
+    domain: "Urban Mobility & Network Science",
+    icon: CarTaxiFront,
+    description:
+      "Analyzed large-scale NYC taxi and ride-hailing data using network science to uncover mobility patterns, demand hubs, and structural inefficiencies in urban transportation.",
+    impact: [
+      "Modeled spatiotemporal ride data as transportation networks",
+      "Identified high-traffic hubs and congestion-prone regions",
+      "Extracted interpretable network metrics for urban mobility insights",
+    ],
+    technologies: ["Python", "Pandas", "NetworkX", "NumPy", "Geospatial Analysis"],
+    codeUrl: "https://github.com/HariPrakash79/Uber_Taxi_Network_Analysis",
+    detailsUrl: taxiReport,
+  },
 ];
 
 export function Projects() {
@@ -115,8 +142,8 @@ export function Projects() {
             Featured <span className="text-primary">Projects</span>
           </h2>
           <p className="text-muted-foreground">
-            A selection of projects spanning Bayesian modeling, healthcare EHR
-            analytics, and dashboard-driven decision support.
+            A selection of projects spanning LLM applications, streaming data
+            platforms, Bayesian modeling, and computer vision.
           </p>
         </div>
 

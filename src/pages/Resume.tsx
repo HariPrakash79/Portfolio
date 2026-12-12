@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import resumePdf from "@/assets/Hariprakash_Karthikeyan_ml_resume.pdf";
+import resumePdf from "@/assets/Hari_Karthikeyan_SDE_resume.pdf";
 
 const pageTitle = "Hariprakash Karthikeyan | Resume";
 

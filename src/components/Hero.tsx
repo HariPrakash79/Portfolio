@@ -12,11 +12,11 @@ type Badge = {
 };
 
 const floatingBadges: Badge[] = [
-  { label: "Bayesian Modeling", position: "top-[10%] -left-[12%]", delayMs: 0 },
-  { label: "Marketing Analytics", position: "top-[2%] right-[0%]", delayMs: 150 },
-  { label: "Healthcare EHR NLP", position: "top-[48%] -right-[16%]", delayMs: 300 },
+  { label: "Multi-Agent Systems", position: "top-[10%] -left-[12%]", delayMs: 0 },
+  { label: "TypeScript / Node.js", position: "top-[2%] right-[0%]", delayMs: 150 },
+  { label: "RAG / pgvector", position: "top-[48%] -right-[16%]", delayMs: 300 },
   { label: "Python", position: "bottom-[18%] -left-[14%]", delayMs: 450 },
-  { label: "RAG / LangChain", position: "bottom-[6%] right-[6%]", delayMs: 600 },
+  { label: "Kafka / Streaming", position: "bottom-[6%] right-[6%]", delayMs: 600 },
 ];
 
 
@@ -111,7 +111,7 @@ export function Hero() {
               <div className="orbit-anchor pointer-events-none">
                 <div className="orbit-center">
                   <div className="orbit-rotator">
-                    {["ML", "AI", "Σ", "β", "μ", "SQL", "Py", "∫"].map((item, i, arr) => {
+                    {["ML", "AI", "TS", "β", "μ", "SQL", "Py", "∫"].map((item, i, arr) => {
                       const deg = (360 / arr.length) * i;
                       return (
                         <span
@@ -164,20 +164,19 @@ export function Hero() {
 
           {/* Title */}
           <p className="text-lg md:text-xl text-muted-foreground mb-5 animate-fade-in-up">
-            Data Scientist <span className="text-primary/80">|</span> Data{" "}
-            <span className="text-primary/80">|</span> ML{" "}
-            <span className="text-primary/80">|</span> AI Engineer
+            AI Engineer <span className="text-primary/80">|</span> Software Engineer{" "}
+            <span className="text-primary/80">|</span> Data Scientist
           </p>
 
           {/* Summary */}
           <div className="max-w-2xl animate-fade-in-up">
             <p className="text-base md:text-lg text-muted-foreground/90">
-              I build reliable, decision-grade analytics from complex data.
+              I build production AI systems and the software around them.
             </p>
             <p className="mt-4 text-base md:text-lg text-muted-foreground/80 leading-relaxed">
-              My work spans hierarchical Bayesian media mix modeling, rule-based NLP
-              for cardiac phenotyping, and production RAG systems that ground LLM
-              answers in source documents with measurable accuracy.
+              My work spans multi-agent LLM assistants in TypeScript, RAG services
+              with measurable accuracy, event-driven data platforms on Kafka and AWS,
+              and hierarchical Bayesian models that drive real budget decisions.
             </p>
           </div>
 

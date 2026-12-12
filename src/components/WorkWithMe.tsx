@@ -1,27 +1,27 @@
-import { Rocket, BarChart3, Brain, MessageSquare } from "lucide-react";
+import { Rocket, Bot, Brain, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/hooks/useInView";
 
 const capabilities = [
   {
-    icon: Brain,
-    title: "Bayesian Modeling",
-    description: "Custom probabilistic models for marketing, healthcare, and business applications.",
-  },
-  {
-    icon: BarChart3,
-    title: "Analytics Strategy",
-    description: "End-to-end analytics solutions from data engineering to executive dashboards.",
+    icon: Bot,
+    title: "LLM & Agent Systems",
+    description: "Multi-agent assistants and RAG services with hybrid retrieval, access control, and eval suites that prove accuracy.",
   },
   {
     icon: Rocket,
-    title: "MLOps & Deployment",
-    description: "Production-grade ML pipelines with monitoring, versioning, and scalability.",
+    title: "Backend & Full-Stack",
+    description: "TypeScript/Node.js and Python services, REST APIs, and React frontends designed for clean service boundaries.",
+  },
+  {
+    icon: Brain,
+    title: "Data Platforms & ML",
+    description: "Event-driven pipelines on Kafka, Spark, and the cloud, plus Bayesian and ML models that drive real decisions.",
   },
   {
     icon: MessageSquare,
     title: "Technical Communication",
-    description: "Translating complex analyses into clear, actionable business recommendations.",
+    description: "Turning PRDs into clear designs and explaining trade-offs to engineers and stakeholders alike.",
   },
 ];
 
@@ -51,9 +51,9 @@ export function WorkWithMe() {
             </h2>
             
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-              I'm seeking full-time opportunities where I can apply Bayesian methods 
-              and data science to solve meaningful problems. Let's connect and explore 
-              how I can contribute to your team.
+              I'm looking for full-time AI Engineer and Software Engineer roles where I
+              can build production LLM systems, backend services, and data platforms.
+              Let's connect and talk about how I can contribute to your team.
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center">

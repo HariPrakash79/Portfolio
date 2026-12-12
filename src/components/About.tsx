@@ -1,4 +1,5 @@
-import { MapPin, GraduationCap, Briefcase, Award } from "lucide-react";
+import { MapPin, GraduationCap, Briefcase, Award, Trophy } from "lucide-react";
+import { achievements } from "@/data/achievements";
 import { useInView } from "@/hooks/useInView";
 
 const highlights = [
@@ -11,14 +12,14 @@ const highlights = [
   {
     icon: Briefcase,
     label: "Experience",
-    value: "1+ Years",
-    sublabel: "Data Science & Analytics",
+    value: "1.5+ Years",
+    sublabel: "AI Engineering & Data Science",
   },
   {
     icon: Award,
     label: "Specialty",
-    value: "Bayesian & LLM Systems",
-    sublabel: "Marketing, Healthcare & RAG",
+    value: "Production LLM Systems",
+    sublabel: "Multi-Agent, RAG & Data Platforms",
   },
   {
     icon: MapPin,
@@ -30,6 +31,7 @@ const highlights = [
 
 export function About() {
   const { ref, isInView } = useInView({ threshold: 0.2 });
+  const latestWin = achievements[0];
 
   return (
     <section id="about" className="py-24 relative overflow-hidden" ref={ref}>
@@ -54,48 +56,56 @@ export function About() {
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                I'm a data scientist with a passion for applying rigorous statistical
-                methods to solve complex business problems. My expertise lies at the
-                intersection of Bayesian inference, marketing analytics, healthcare
-                data science, and applied LLM systems.
+                I'm an AI engineer who builds LLM systems, backend services, and
+                data platforms end to end, in Python and TypeScript. I come from
+                data science, so I measure what I ship: if a change doesn't move
+                an eval or a metric, I don't count it as an improvement.
               </p>
-          <p>
-  As an <span className="text-foreground">AI Engineer at Community Dreams Foundation</span>,
-  I built and deployed a production{" "}
-  <span className="text-foreground">RAG chatbot</span> (LangChain, FAISS, OpenAI,
-  Streamlit) serving volunteers organization-wide, grounding every answer in
-  official documents with source citations. I designed an 82-question
-  evaluation framework scored via LLM-as-judge and used it to drive a
-  structured retrieval tuning study that lifted answer accuracy from 45% to
-  89.2%.
-</p>
-          <p>
-  At the <span className="text-foreground">University of Rochester Medical Center</span>,
-  I worked with large-scale EHR and REDCap data, building analysis-ready
-  patient-level datasets and extracting clinically meaningful cardiac
-  phenotypes from unstructured echocardiogram narratives using robust
-  rule-based NLP.
-</p>
-
-<p>
-  Separately, I developed a{" "}
-  <span className="text-foreground">Hierarchical Bayesian Media Mix Model</span>{" "}
-  using <span className="text-foreground">PyMC</span> to estimate channel-level
-  effectiveness across markets, explicitly accounting for geographic
-  heterogeneity, adstock (carryover effects), and saturation.
-</p>
-
-
               <p>
-                I thrive on transforming ambiguous problems into structured analytical 
-                frameworks and communicating technical findings to stakeholders across 
-                all levels.
+                As an <span className="text-foreground">AI Engineer at Community Dreams Foundation</span>,
+                I architected the native knowledge base for{" "}
+                <span className="text-foreground">Drema</span>, DreamStream's multi-agent
+                Gemini assistant. It adds a new TypeScript specialist agent, async Cloud
+                Tasks ingestion, hybrid pgvector + full-text retrieval, and document
+                authorization enforced in SQL. I also designed the service boundaries
+                that let four engineers build it in parallel inside a shared ~790-route
+                Node.js Firebase Cloud Function.
+              </p>
+              <p>
+                I also designed, deployed, and own CDF's production{" "}
+                <span className="text-foreground">RAG service</span> (LangChain, FAISS,
+                GPT-4o-mini, Streamlit). Every answer cites official policy and HR
+                documents. An 82-question eval suite runs after every re-index, and
+                tuning against it took answer accuracy from 45% to 89.2%.
+              </p>
+              <p>
+                Before that, I rebuilt Butler/Till's Media Mix Model as a{" "}
+                <span className="text-foreground">hierarchical Bayesian model</span>{" "}
+                across 188 markets (PyMC + JAX). At Buffalo Solar I shipped anomaly
+                monitoring for 468 solar sites, and at URMC I automated cohort
+                construction from 2,000+ patient records.
               </p>
             </div>
 
+            {/* Most recent achievement (auto-updates from src/data/achievements.ts) */}
+            {latestWin && (
+              <a
+                href="#achievements"
+                className="flex items-start gap-3 p-4 rounded-xl bg-primary/10 border border-primary/30 hover:border-primary/60 transition-colors duration-300"
+              >
+                <Trophy size={20} className="text-primary shrink-0 mt-0.5" />
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  <span className="text-foreground font-medium">Most recent win: </span>
+                  <span className="text-primary font-medium">{latestWin.award}</span> at the{" "}
+                  {latestWin.event} ({latestWin.date}) for{" "}
+                  <span className="text-foreground">{latestWin.title}</span>, {latestWin.summary}.
+                </p>
+              </a>
+            )}
+
             {/* Key Values */}
             <div className="flex flex-wrap gap-3 pt-4">
-              {["Rigorous Analysis", "Clear Communication", "Business Impact", "Continuous Learning"].map((value) => (
+              {["Ship to Production", "Measure Everything", "Clean System Design", "Continuous Learning"].map((value) => (
                 <span
                   key={value}
                   className="px-4 py-2 bg-secondary rounded-full text-sm font-medium text-foreground border border-border"
