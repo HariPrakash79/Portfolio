@@ -1,4 +1,5 @@
-import { MapPin, GraduationCap, Briefcase, Award } from "lucide-react";
+import { MapPin, GraduationCap, Briefcase, Award, Trophy } from "lucide-react";
+import { achievements } from "@/data/achievements";
 import { useInView } from "@/hooks/useInView";
 
 const highlights = [
@@ -30,6 +31,7 @@ const highlights = [
 
 export function About() {
   const { ref, isInView } = useInView({ threshold: 0.2 });
+  const latestWin = achievements[0];
 
   return (
     <section id="about" className="py-24 relative overflow-hidden" ref={ref}>
@@ -84,6 +86,22 @@ export function About() {
                 construction from 2,000+ patient records.
               </p>
             </div>
+
+            {/* Most recent achievement (auto-updates from src/data/achievements.ts) */}
+            {latestWin && (
+              <a
+                href="#achievements"
+                className="flex items-start gap-3 p-4 rounded-xl bg-primary/10 border border-primary/30 hover:border-primary/60 transition-colors duration-300"
+              >
+                <Trophy size={20} className="text-primary shrink-0 mt-0.5" />
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  <span className="text-foreground font-medium">Most recent win: </span>
+                  <span className="text-primary font-medium">{latestWin.award}</span> at the{" "}
+                  {latestWin.event} ({latestWin.date}) for{" "}
+                  <span className="text-foreground">{latestWin.title}</span>, {latestWin.summary}.
+                </p>
+              </a>
+            )}
 
             {/* Key Values */}
             <div className="flex flex-wrap gap-3 pt-4">

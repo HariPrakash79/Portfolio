@@ -1,6 +1,7 @@
-import { Trophy, Github, Linkedin, Lock, Cpu, ShieldCheck } from "lucide-react";
+import { Trophy, Github, Linkedin, Lock, Cpu, ShieldCheck, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/hooks/useInView";
+import { achievements } from "@/data/achievements";
 
 const stats = [
   { value: "32,768", label: "robots scored in ~3 s" },
@@ -31,6 +32,7 @@ const stack = ["Python", "scikit-learn", "OpenFHE (CKKS)", "C++", "Streamlit", "
 
 export function Achievements() {
   const { ref, isInView } = useInView({ threshold: 0.15 });
+  const otherWins = achievements.filter((a) => !a.featured);
 
   return (
     <section id="achievements" className="py-24 relative overflow-hidden" ref={ref}>
@@ -47,7 +49,7 @@ export function Achievements() {
             Achievements
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mt-2 mb-4">
-            Hackathon <span className="text-primary">Win</span>
+            Awards & <span className="text-primary">Wins</span>
           </h2>
         </div>
 
@@ -175,6 +177,57 @@ export function Achievements() {
             </div>
           </div>
         </div>
+
+        {/* More wins (auto-renders from src/data/achievements.ts) */}
+        {otherWins.length > 0 && (
+          <div className="max-w-5xl mx-auto mt-8 grid md:grid-cols-2 gap-6">
+            {otherWins.map((win, index) => (
+              <div
+                key={win.id}
+                className={`p-6 bg-card rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:box-glow-sm ${
+                  isInView ? "animate-fade-in-up" : "opacity-0"
+                }`}
+                style={{ animationDelay: `${0.2 + index * 0.1}s` }}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                    <Trophy size={18} />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold">{win.title}</h3>
+                    <p className="text-xs font-mono text-primary">
+                      {win.award} · {win.date}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-1">{win.event}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {win.summary.charAt(0).toUpperCase() + win.summary.slice(1)}.
+                </p>
+                {(win.link || win.codeUrl) && (
+                  <div className="flex gap-3 pt-4">
+                    {win.codeUrl && (
+                      <Button asChild size="sm" variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 gap-2">
+                        <a href={win.codeUrl} target="_blank" rel="noopener noreferrer">
+                          <Github size={16} />
+                          Code
+                        </a>
+                      </Button>
+                    )}
+                    {win.link && (
+                      <Button asChild size="sm" variant="outline" className="border-border text-muted-foreground hover:bg-secondary gap-2">
+                        <a href={win.link} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink size={16} />
+                          Details
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
